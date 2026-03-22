@@ -1,0 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 248 248 252;
+    --foreground: 10 10 20;
+  }
+
+  * {
+    border-color: rgb(228 228 240);
+  }
+
+  body {
+    @apply bg-surface-50 text-surface-900 font-body antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* Button variants */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 
+           text-white font-medium rounded-xl transition-all duration-200 
+           shadow-sm hover:shadow-md active:scale-[0.98] text-sm;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-surface-100 
+           text-surface-800 font-medium rounded-xl border border-surface-200 
+           transition-all duration-200 shadow-sm text-sm;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-surface-600 hover:text-surface-900 
+           hover:bg-surface-100 font-medium rounded-lg transition-all duration-150 text-sm;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-red-600 hover:bg-red-700 
+           text-white font-medium rounded-xl transition-all duration-200 text-sm;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-white rounded-2xl border border-surface-200 shadow-sm;
+  }
+
+  /* Form elements */
+  .input {
+    @apply w-full px-4 py-2.5 bg-white border border-surface-200 rounded-xl 
+           text-surface-900 placeholder-surface-400 text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 
+           transition-all duration-150;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-surface-700 mb-1.5;
+  }
+
+  /* Status badges */
+  .badge-draft {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-100 text-surface-600;
+  }
+  .badge-published {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700;
+  }
+  .badge-archived {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700;
+  }
+
+  /* Shimmer loading skeleton */
+  .skeleton {
+    @apply bg-surface-200 rounded-lg animate-shimmer;
+    background: linear-gradient(90deg, #e4e4f0 25%, #f1f1f8 50%, #e4e4f0 75%);
+    background-size: 200% 100%;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-surface-300 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-surface-400; }
